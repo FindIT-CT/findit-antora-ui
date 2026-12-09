@@ -51,6 +51,7 @@
   .nav {
     top: var(--navbar-height);
     box-shadow: none;
+    border-right: 1px solid var(--nav-border-color);
     position: sticky;
     height: var(--nav-height--desktop);
   }
@@ -58,6 +59,10 @@
 
 .nav a {
   color: inherit;
+}
+
+.nav a:hover {
+  color: var(--findit-blue-dark);
 }
 
 .nav .panels {
@@ -140,7 +145,22 @@
 }
 
 .nav-item {
-  margin-top: 0.5em;
+  margin-top: 0.125rem;
+}
+
+/* Keep the selection and hover background continuous across wrapped labels. */
+.nav-item > .nav-link,
+.nav-item > .nav-text {
+  display: block;
+  border-radius: 0.25rem;
+  padding: 0.35em 0.5em;
+}
+
+.nav-item > .nav-link:hover,
+.nav-item-toggle ~ .nav-text:hover {
+  background: var(--findit-border);
+  color: var(--findit-blue-dark);
+  text-decoration: none;
 }
 
 /* adds some breathing room below a nested list */
@@ -167,7 +187,7 @@
   position: absolute;
   height: calc(var(--nav-line-height) * 1em);
   width: calc(var(--nav-line-height) * 1em);
-  margin-top: -0.05em;
+  margin-top: 0.35em;
   margin-left: calc(var(--nav-line-height) * -1em);
 }
 
@@ -176,8 +196,12 @@
 }
 
 .is-current-page > .nav-link,
-.is-current-page > .nav-text {
+.is-current-page > .nav-text,
+.nav-item.is-current-page > .nav-link:hover,
+.nav-item.is-current-page > .nav-text:hover {
   font-weight: var(--body-font-weight-bold);
+  background: var(--findit-blue-light);
+  color: var(--findit-blue-dark);
 }
 
 .nav-panel-explore {
