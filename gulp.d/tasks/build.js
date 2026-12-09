@@ -96,6 +96,8 @@ module.exports = (src, dest, preview) => () => {
           ].reduce((accum, it) => (it ? accum.concat(it) : accum), [])
         )
     ),
+    // WebP logos are already optimized; copy them without re-encoding.
+    vfs.src('img/**/*.webp', { ...opts, allowEmpty: true }),
     vfs.src('helpers/*.js', opts),
     vfs.src('layouts/*.hbs', opts),
     vfs.src('partials/*.hbs', opts),
