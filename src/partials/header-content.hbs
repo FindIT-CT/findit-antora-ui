@@ -1,11 +1,20 @@
 <header class="header">
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
-      <a class="navbar-item" href="{{{or site.url siteRootPath}}}">{{site.title}}</a>
+      <a class="navbar-item findit-brand" aria-label="findIT CT Documentation home" href="{{#if site.homeUrl}}{{{relativize site.homeUrl}}}{{else}}{{{or site.url siteRootPath}}}{{/if}}">
+        <img
+          class="findit-logo"
+          src="{{{uiRootPath}}}/img/findit-logo.webp"
+          alt="findIT CT"
+          width="684"
+          height="228"
+        >
+        <span class="findit-docs-label">User Manual</span>
+      </a>
       {{#if env.SITE_SEARCH_PROVIDER}}
       <div class="navbar-item search hide-for-print">
         <div id="search-field" class="field">
-          <input id="search-input" type="text" placeholder="Search the docs"{{#if page.home}} autofocus{{/if}}>
+          <input id="search-input" type="text" placeholder="Search docs" aria-label="Search documentation">
         </div>
       </div>
       {{/if}}
@@ -17,27 +26,9 @@
     </div>
     <div id="topbar-nav" class="navbar-menu">
       <div class="navbar-end">
-        <a class="navbar-item" href="#">Home</a>
-        <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link" href="#">Products</a>
-          <div class="navbar-dropdown">
-            <a class="navbar-item" href="#">Product A</a>
-            <a class="navbar-item" href="#">Product B</a>
-            <a class="navbar-item" href="#">Product C</a>
-          </div>
-        </div>
-        <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link" href="#">Services</a>
-          <div class="navbar-dropdown">
-            <a class="navbar-item" href="#">Service A</a>
-            <a class="navbar-item" href="#">Service B</a>
-            <a class="navbar-item" href="#">Service C</a>
-          </div>
-        </div>
+        <a class="navbar-item" href="https://libguides.ctstatelibrary.org/dld/finditct/about">About findIT CT</a>
         <div class="navbar-item">
-          <span class="control">
-            <a class="button is-primary" href="#">Download</a>
-          </span>
+          <a class="button is-primary" href="https://finditct.org/eg/opac/home">Search the catalog</a>
         </div>
       </div>
     </div>

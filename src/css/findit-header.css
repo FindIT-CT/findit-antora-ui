@@ -1,0 +1,113 @@
+/* findIT CT identity */
+.navbar {
+  box-shadow: 0 1px 4px rgba(52, 54, 70, 0.12);
+  padding-bottom: 4px;
+}
+
+.navbar::after {
+  background: linear-gradient(to right, var(--findit-cyan) 0%, var(--findit-cyan) 35%, var(--findit-green) 35%, var(--findit-green) 55%, var(--findit-yellow) 55%, var(--findit-yellow) 65%, var(--findit-orange) 65%, var(--findit-orange) 78%, var(--findit-magenta) 78%, var(--findit-magenta) 92%, var(--findit-purple) 92%, var(--findit-purple) 100%);
+  bottom: 0;
+  content: "";
+  height: 4px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+.navbar-brand .findit-brand:first-child {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.navbar-brand .findit-brand .findit-logo {
+  display: block;
+  height: calc(var(--navbar-height) - 20px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  padding: 0;
+}
+
+.findit-docs-label {
+  border-left: 3px solid var(--ct-library-green);
+  color: var(--color-gray-70);
+  font-size: 0.9rem;
+  font-weight: normal;
+  margin-left: 1rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  white-space: nowrap;
+}
+
+#search-input {
+  border-color: var(--color-gray-70);
+  border-radius: 0.3rem;
+  padding: 0.35rem 0.5rem;
+}
+
+#search-input::placeholder {
+  color: var(--color-gray-70);
+  opacity: 1;
+}
+
+#search-input:focus {
+  outline: 2px solid var(--findit-focus);
+  outline-offset: 1px;
+}
+
+.navbar .button {
+  border-radius: 0.3rem;
+  font-weight: var(--body-font-weight-bold);
+  height: 2.2rem;
+}
+
+.navbar .button:hover {
+  background: var(--findit-blue-dark);
+  border-color: var(--findit-blue-dark);
+}
+
+@media screen and (min-width: 1024px) {
+  .navbar-end {
+    padding-right: 0.5rem;
+  }
+}
+
+@media screen and (max-width: 1023.5px) {
+  .navbar-brand {
+    height: 100%;
+    min-width: 0;
+  }
+
+  .navbar-menu {
+    margin-top: 4px;
+  }
+
+  .findit-docs-label {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 768.5px) {
+  .navbar-brand .findit-brand .findit-logo {
+    height: 56px;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .navbar-brand .navbar-item.search,
+  #search-field {
+    min-width: 0;
+  }
+
+  #search-input {
+    max-width: 100%;
+    width: 7.5rem;
+  }
+
+  .navbar-burger {
+    flex: 0 0 2.5rem;
+  }
+}

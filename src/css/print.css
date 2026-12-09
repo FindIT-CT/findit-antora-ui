@@ -39,13 +39,19 @@
   }
 
   body {
-    padding-top: 2rem;
+    padding-top: 5rem;
   }
 
   .navbar {
     background: none;
     color: inherit;
     position: absolute;
+    box-shadow: none;
+  }
+
+  .navbar::after,
+  .navbar-burger {
+    display: none;
   }
 
   .navbar * {
