@@ -35,6 +35,8 @@
     }
   })
 
+  syncNavToggleStates()
+
   if (navMenuToggle && menuPanel.querySelector('.nav-item-toggle')) {
     navMenuToggle.style.display = ''
     navMenuToggle.addEventListener('click', function () {
@@ -48,6 +50,7 @@
       } else {
         menuPanel.scrollTop = 0
       }
+      syncNavToggleStates()
     })
   }
 
@@ -100,6 +103,7 @@
     navItem.classList.add('is-current-page')
     currentPageItem = navItem
     activateCurrentPath(navItem)
+    syncNavToggleStates()
     scrollItemToMidpoint(menuPanel, navLink)
   }
 
@@ -128,6 +132,13 @@
       var overflowY = (rect.bottom - menuPanelRect.top - menuPanelRect.height + padding).toFixed()
       if (overflowY > 0) menuPanel.scrollTop += Math.min((rect.top - menuPanelRect.top - padding).toFixed(), overflowY)
     }
+    syncNavToggleStates()
+  }
+
+  function syncNavToggleStates () {
+    find(menuPanel, '.nav-item-toggle').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', btn.parentElement.classList.contains('is-active'))
+    })
   }
 
   function showNav (e) {
