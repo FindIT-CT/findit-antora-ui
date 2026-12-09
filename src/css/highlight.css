@@ -1,7 +1,7 @@
 /*! Adapted from the GitHub style by Vasily Polovnyov <vast@whiteants.net> */
 .hljs-comment,
 .hljs-quote {
-  color: #998;
+  color: #62674e;
   font-style: italic;
 }
 
@@ -17,12 +17,12 @@
 .hljs-variable,
 .hljs-template-variable,
 .hljs-tag .hljs-attr {
-  color: #008080;
+  color: #006b6b;
 }
 
 .hljs-string,
 .hljs-doctag {
-  color: #d14;
+  color: #b4143b;
 }
 
 .hljs-title,
@@ -51,7 +51,7 @@
 
 .hljs-regexp,
 .hljs-link {
-  color: #009926;
+  color: #08732b;
 }
 
 .hljs-symbol,
@@ -61,20 +61,22 @@
 
 .hljs-built_in,
 .hljs-builtin-name {
-  color: #0086b3;
+  color: #006b91;
 }
 
 .hljs-meta {
-  color: #999;
+  color: #5d5d5d;
   font-weight: var(--monospace-font-weight-bold);
 }
 
 .hljs-deletion {
   background: #fdd;
+  color: #75252a;
 }
 
 .hljs-addition {
   background: #dfd;
+  color: #24562c;
 }
 
 .hljs-emphasis {

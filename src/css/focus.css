@@ -1,0 +1,16 @@
+/* Keyboard focus for links and controls, including the default UI toggles. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+.sidebar.toc .toc-menu a:focus-visible {
+  outline: 2px solid var(--findit-focus);
+  outline-offset: 2px;
+}
+
+/* Inset outline stays visible inside horizontally scrolling code blocks. */
+.doc pre[tabindex="0"]:focus,
+.doc pre > code[tabindex="0"]:focus {
+  outline: 2px solid var(--findit-focus);
+  outline-offset: -2px;
+}

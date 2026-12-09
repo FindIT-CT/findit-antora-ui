@@ -837,7 +837,7 @@
 
 .doc .source-toolbox {
   display: flex;
-  visibility: hidden;
+  opacity: 0;
   position: absolute;
   top: 0.25rem;
   right: 0.5rem;
@@ -850,8 +850,9 @@
   z-index: 1;
 }
 
-.doc .listingblock:hover .source-toolbox {
-  visibility: visible;
+.doc .listingblock:hover .source-toolbox,
+.doc .listingblock:focus-within .source-toolbox {
+  opacity: 1;
 }
 
 .doc .source-toolbox .source-lang {
@@ -887,7 +888,7 @@
 }
 
 .doc .source-toolbox img.copy-icon {
-  filter: invert(50.2%);
+  filter: invert(36.5%);
 }
 
 .doc .source-toolbox svg.copy-icon {
@@ -1109,4 +1110,11 @@
   margin-left: -2em;
   text-align: right;
   width: 1.5em;
+}
+
+/* Underline inline links so color is not the only identifying cue. */
+.doc p a,
+.doc li a,
+.doc td a {
+  text-decoration: underline;
 }
