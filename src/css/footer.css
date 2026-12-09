@@ -1,15 +1,115 @@
 footer.footer {
   background-color: var(--footer-background);
+  border-top: 1px solid var(--panel-border-color);
   color: var(--footer-font-color);
   font-size: calc(15 / var(--rem-base) * 1rem);
   line-height: var(--footer-line-height);
   padding: 1.5rem;
 }
 
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+
+.footer-service,
+.footer-credits {
+  padding: 0 0 1rem;
+}
+
+.footer-credits {
+  text-align: right;
+}
+
 .footer p {
-  margin: 0.5rem 0;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.footer .footer-title {
+  color: var(--findit-ink);
+  font-size: 1rem;
+  font-weight: var(--body-font-weight-bold);
+}
+
+.footer .footer-title::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-top: 0.4rem;
+  margin-bottom: 0.65rem;
+  border-radius: 2px;
+  background-color: var(--ct-library-green);
+}
+
+.footer-credits .footer-title::after {
+  margin-left: auto;
 }
 
 .footer a {
   color: var(--footer-link-font-color);
+}
+
+.footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.25rem 0;
+}
+
+.footer-logo-link img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.footer-state-logo {
+  width: 14.5rem;
+}
+
+.footer-partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+
+.footer-bibliomation-logo {
+  width: 7.5rem;
+}
+
+.footer-equinox-logo {
+  width: 10rem;
+}
+
+.footer-meta {
+  border-top: 1px solid var(--panel-border-color);
+  font-size: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.footer-meta a {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 768.5px) {
+  .footer-inner {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-credits .footer-title::after {
+    margin-left: 0;
+  }
+
+  .footer-credits {
+    text-align: left;
+  }
+
+  .footer-partners {
+    justify-content: flex-start;
+  }
 }
