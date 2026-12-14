@@ -1,14 +1,26 @@
 <header class="header">
   <nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
-      <a class="navbar-item findit-brand" aria-label="findIT CT Documentation home" href="{{#if site.homeUrl}}{{{relativize site.homeUrl}}}{{else}}{{{or site.url siteRootPath}}}{{/if}}">
+      {{!-- Logo is chosen per site with `site.keys.brand` in the Antora playbook: requestit (default) or findit. --}}
+      {{#if (eq site.keys.brand 'findit')}}
+      <a class="navbar-item findit-brand" aria-label="findIT CT User Manual home" href="{{#if site.homeUrl}}{{{relativize site.homeUrl}}}{{else}}{{{or site.url siteRootPath}}}{{/if}}">
         <img
           class="findit-logo"
           src="{{{uiRootPath}}}/img/findit-logo.webp"
           alt="findIT CT"
-          width="684"
-          height="228"
+          width="554"
+          height="184"
         >
+      {{else}}
+      <a class="navbar-item findit-brand" aria-label="requestIT CT User Manual home" href="{{#if site.homeUrl}}{{{relativize site.homeUrl}}}{{else}}{{{or site.url siteRootPath}}}{{/if}}">
+        <img
+          class="findit-logo"
+          src="{{{uiRootPath}}}/img/requestit-logo.webp"
+          alt="requestIT CT"
+          width="690"
+          height="184"
+        >
+      {{/if}}
         <span class="findit-docs-label">User Manual</span>
       </a>
       {{#if env.SITE_SEARCH_PROVIDER}}
@@ -27,6 +39,7 @@
     <div id="topbar-nav" class="navbar-menu">
       <div class="navbar-end">
         <a class="navbar-item" href="https://libguides.ctstatelibrary.org/dld/finditct/about">About findIT CT</a>
+        <a class="navbar-item" href="https://libguides.ctstatelibrary.org/dld/requestitct">About requestIT CT</a>
         <div class="navbar-item">
           <a class="button is-primary" href="https://finditct.org/eg/opac/home">Search the catalog</a>
         </div>

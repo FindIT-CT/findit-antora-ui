@@ -1,7 +1,10 @@
 antoraVersion: '1.0.0'
 site:
   url: http://localhost:5252
-  title: findIT CT Documentation
+  title: requestIT CT User Manual
+  keys:
+    # Switch to findit to preview the findIT CT brand.
+    brand: requestit
   homeUrl: &home_url /xyz/5.2/index.html
   components:
   - name: abc

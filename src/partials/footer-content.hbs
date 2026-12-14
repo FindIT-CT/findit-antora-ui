@@ -2,8 +2,14 @@
   <div class="footer-container">
     <div class="footer-main">
       <div class="footer-brand">
-        <p class="footer-title">findIT CT Documentation</p>
+        {{!-- Chosen per site with `site.keys.brand` in the Antora playbook: requestit (default) or findit. --}}
+        {{#if (eq site.keys.brand 'findit')}}
+        <p class="footer-title">findIT CT User Manual</p>
         <p class="footer-desc">Connecticut's statewide library catalog.</p>
+        {{else}}
+        <p class="footer-title">requestIT CT User Manual</p>
+        <p class="footer-desc">Connecticut's statewide interlibrary loan service.</p>
+        {{/if}}
         <a href="https://ctstatelibrary.org" class="footer-logo-link">
           <img class="footer-state-logo" src="{{{uiRootPath}}}/img/ct-state-library.webp" width="522" height="108" alt="Connecticut State Library, Division of Library Development">
         </a>
